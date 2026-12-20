@@ -1,0 +1,60 @@
+name: Post eBay deals
+
+on:
+  schedule:
+    - cron: "0 14 * * *"   # 11:00 Brasilia
+    - cron: "0 23 * * *"   # 20:00 Brasilia
+  workflow_dispatch:
+    inputs:
+      keyword:
+        description: "Force a search term (leave empty to pick from keywords.txt)"
+        required: false
+        default: ""
+      count:
+        description: "How many products to post"
+        required: false
+        default: "5"
+      quick_test:
+        description: "Quick test: only 5-10 seconds between posts"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-deals
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Post deals
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          KEYWORD: ${{ github.event.inputs.keyword }}
+          COUNT: ${{ github.event.inputs.count || '5' }}
+          DELAY_MIN_SEC: ${{ github.event.inputs.quick_test == 'true' && '5' || '600' }}
+          DELAY_MAX_SEC: ${{ github.event.inputs.quick_test == 'true' && '10' || '1200' }}
+        run: python post_deals.py
+
+      - name: Save list of posted items
+        if: always()
+        run: |
+          git config user.name "edeals-bot"
+          git config user.email "edeals-bot@users.noreply.github.com"
+          git add posted.json
+          git diff --cached --quiet || (git commit -m "Update posted items" && git push)

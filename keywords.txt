@@ -1,0 +1,6 @@
+# One search term per line (English works best on eBay US). Lines starting with # are ignored.
+sneakers
+electronics
+men shirt
+women clothing
+watch
