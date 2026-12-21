@@ -6,7 +6,8 @@ on:
     - cron: "0 23 * * *"   # 20:00 Brasilia
   workflow_dispatch:
     inputs:
-      keyword:
+      keyword: 
+      ps5
         description: "Force a search term (leave empty to pick from keywords.txt)"
         required: false
         default: ""
@@ -14,7 +15,8 @@ on:
         description: "How many products to post"
         required: false
         default: "5"
-      quick_test:
+      quick_test: 
+      true
         description: "Quick test: only 5-10 seconds between posts"
         required: false
         default: "false"
