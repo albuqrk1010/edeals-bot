@@ -1,0 +1,38 @@
+name: Convert eBay link
+
+on:
+  workflow_dispatch:
+    inputs:
+      item_url:
+        description: "eBay product URL sent by Paulo"
+        required: true
+      reply_chat_id:
+        description: "Telegram private chat id to confirm back"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: convert-link
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install requests
+      - name: Convert and post
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ITEM_URL: ${{ github.event.inputs.item_url }}
+          REPLY_CHAT_ID: ${{ github.event.inputs.reply_chat_id }}
+        run: python convert_link.py
