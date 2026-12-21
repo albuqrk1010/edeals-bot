@@ -2,8 +2,7 @@ name: Post eBay deals
 
 on:
   schedule:
-    - cron: "0 14 * * *"   # 11:00 Brasilia
-    - cron: "0 23 * * *"   # 20:00 Brasilia
+    - cron: "0 * * * *"   # every hour, 5 products per run
   workflow_dispatch:
     inputs:
       keyword:
@@ -47,8 +46,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           KEYWORD: ${{ github.event.inputs.keyword }}
           COUNT: ${{ github.event.inputs.count || '5' }}
-          DELAY_MIN_SEC: ${{ github.event.inputs.quick_test == 'true' && '5' || '600' }}
-          DELAY_MAX_SEC: ${{ github.event.inputs.quick_test == 'true' && '10' || '1200' }}
+          DELAY_MIN_SEC: ${{ github.event.inputs.quick_test == 'true' && '5' || '480' }}
+          DELAY_MAX_SEC: ${{ github.event.inputs.quick_test == 'true' && '10' || '720' }}
         run: python post_deals.py
 
       - name: Save list of posted items
