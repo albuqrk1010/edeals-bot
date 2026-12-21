@@ -2,7 +2,7 @@ name: Post eBay deals
 
 on:
   schedule:
-    - cron: "0 * * * *"   # every hour, 5 products per run
+    - cron: "7 * * * *"   # every hour, 5 products per run
   workflow_dispatch:
     inputs:
       keyword:
