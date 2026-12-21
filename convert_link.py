@@ -33,12 +33,31 @@ CTA_PLAIN = ["Top pick for you!", "Check this one out!", "Worth a look!"]
 
 
 def extract_item_id(url):
-    m = re.search(r"/itm/(?:[^/?#]+/)?(\d{9,})", url)
-    if m:
-        return m.group(1)
-    m = re.search(r"[?&](?:item|itemId)=(\d{9,})", url)
-    if m:
-        return m.group(1)
+    """Pull the numeric item id out of an eBay product URL.
+
+    Links shared from the eBay app are often short links (ebay.io/m/...)
+    or carry the id in a query param, so follow redirects first and then
+    look for the id in the final URL.
+    """
+    candidates = [url]
+    try:
+        r = requests.get(
+            url,
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=20,
+            allow_redirects=True,
+        )
+        if r.url and r.url != url:
+            candidates.append(r.url)
+    except requests.RequestException:
+        pass
+    for cand in candidates:
+        m = re.search(r"/itm/(?:[^/?#]+/)?(\d{9,})", cand)
+        if m:
+            return m.group(1)
+        m = re.search(r"[?&](?:item|itemId|item_id)=(\d{9,})", cand)
+        if m:
+            return m.group(1)
     return None
 
 
