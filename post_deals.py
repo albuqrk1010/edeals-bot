@@ -260,7 +260,14 @@ def main():
     token = get_ebay_token()
 
     forced = os.environ.get("KEYWORD", "").strip()
-    keywords = [forced] if forced else random.sample(load_keywords(), k=len(load_keywords()))
+    if forced:
+        keywords = [forced]
+    else:
+        # Rodízio sequencial: cada hora avança uma posição na lista,
+        # então as categorias alternam sem repetir em sequência.
+        all_keywords = load_keywords()
+        start = int(time.time() // 3600) % len(all_keywords)
+        keywords = all_keywords[start:] + all_keywords[:start]
 
     deals = []
     used_keyword = ""
