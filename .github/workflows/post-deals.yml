@@ -6,7 +6,7 @@ on:
       keyword:
         description: "Force a search term (leave empty to pick from keywords.txt)"
         required: false
-        default: "ps5"
+        default: ""
       count:
         description: "How many products to post"
         required: false
@@ -14,7 +14,7 @@ on:
       quick_test:
         description: "Quick test: only 5-10 seconds between posts"
         required: false
-        default: "true"
+        default: "false"
 
 permissions:
   contents: write
