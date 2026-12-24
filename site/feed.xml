@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>E-DEALS PROMOS — Daily eBay Deals</title>
+    <link>https://edeals-promos.pages.dev/</link>
+    <description>Hand-picked eBay deals with discounts and free shipping. Join the Telegram channel for hourly price drops.</description>
+    <item>
+      <title>Supersonic Smart TV 32" FHD with Google Assistant — $179.99 Free Shipping</title>
+      <link>https://edeals-promos.pages.dev/deal-325978658712.html</link>
+      <description>Supersonic Smart 32-inch FHD DLED TV with USB input and Google Assistant, $179.99 with free shipping on eBay. Join E-DEALS PROMOS on Telegram for hourly price drops and discount finds.</description>
+      <guid isPermaLink="false">edeals-325978658712</guid>
+      <media:content url="https://edeals-promos.pages.dev/pins/pin-325978658712.png" medium="image"/>
+      <enclosure url="https://edeals-promos.pages.dev/pins/pin-325978658712.png" type="image/png"/>
+    </item>
+    <!-- FEED_ITEMS -->
+  </channel>
+</rss>
