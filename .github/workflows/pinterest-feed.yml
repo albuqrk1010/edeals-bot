@@ -1,0 +1,36 @@
+name: Pinterest feed
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Quantos Pins gerar"
+        required: false
+        default: "8"
+
+permissions:
+  contents: write
+
+jobs:
+  pinterest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install requests pillow numpy
+      - name: Generate pins and feed
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          PIN_COUNT: ${{ github.event.inputs.count || '8' }}
+        run: python pinterest_feed.py
+      - name: Commit site updates
+        run: |
+          git config user.name "edeals-bot"
+          git config user.email "actions@github.com"
+          git add site pinterest_posted.json
+          git diff --cached --quiet || git commit -m "Pinterest: novos Pins e feed"
+          git push
